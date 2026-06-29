@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doris Kitchen – Authentic Nigerian Meals, Port Harcourt</title>
+<meta name="description" content="Doris Kitchen – Authentic Nigerian Meals, Freshly Prepared Every Day. Dine-in, Takeaway & Delivery in Port Harcourt, Rivers State.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1A3C2E;
+    --green-mid: #2A5C44;
+    --amber: #E8A030;
+    --amber-light: #F5C060;
+    --cream: #FAF6EF;
+    --cream-dark: #F0E8D8;
+    --red: #C0392B;
+    --charcoal: #2D2D2D;
+    --text-muted: #6B6B5A;
+    --white: #FFFFFF;
+    --shadow: 0 8px 40px rgba(26,60,46,0.15);
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(26,60,46,0.92);
+    backdrop-filter: blur(12px);
+    transition: background 0.3s;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--amber); font-size: 1.5rem; font-weight: 700; text-decoration: none; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--amber); }
+  .cart-btn {
+    background: var(--amber); color: var(--green); border: none; border-radius: 50px;
+    padding: 9px 20px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: background 0.2s, transform 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .cart-btn:hover { background: var(--amber-light); transform: scale(1.04); }
+  .cart-count {
+    background: var(--red); color: white; border-radius: 50%;
+    width: 20px; height: 20px; font-size: 0.72rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; min-width: 20px;
+  }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--amber); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; min-height: 600px; position: relative;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1567364816519-cbc9c4ffe1eb?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(26,60,46,0.82) 0%, rgba(26,60,46,0.55) 60%, rgba(200,80,20,0.35) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 20px; max-width: 760px; }
+  .hero-badge {
+    display: inline-block; background: rgba(232,160,48,0.2); border: 1px solid rgba(232,160,48,0.5);
+    color: var(--amber); padding: 6px 18px; border-radius: 50px; font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 22px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-title { font-size: clamp(2.4rem, 7vw, 5rem); color: white; font-weight: 900; line-height: 1.08; margin-bottom: 18px; }
+  .hero-title span { color: var(--amber); }
+  .hero-sub { font-size: clamp(1rem, 2.5vw, 1.2rem); color: rgba(255,255,255,0.88); margin-bottom: 36px; font-weight: 300; letter-spacing: 0.3px; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber); color: var(--green); padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.25s;
+    box-shadow: 0 6px 24px rgba(232,160,48,0.4);
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,160,48,0.5); }
+  .btn-wa {
+    background: #25D366; color: white; padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+  }
+  .btn-wa:hover { background: #20C05E; transform: translateY(-2px); }
+  .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 2; }
+  .hero-scroll span { display: block; width: 2px; height: 36px; background: rgba(255,255,255,0.4); margin: 0 auto 6px; animation: scrollPulse 1.8s infinite; }
+  .hero-scroll p { color: rgba(255,255,255,0.5); font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(0.7)}50%{opacity:1;transform:scaleY(1)} }
+
+  /* ── STARS ── */
+  .stars { color: var(--amber); font-size: 1.1rem; letter-spacing: 2px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 24px; }
+  .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--green); line-height: 1.15; }
+  .section-title span { color: var(--amber); }
+  .section-sub { font-size: 1rem; color: var(--text-muted); margin-top: 14px; line-height: 1.7; max-width: 540px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-img { border-radius: 20px; overflow: hidden; position: relative; }
+  .about-img img { width: 100%; height: 480px; object-fit: cover; display: block; border-radius: 20px; }
+  .about-img-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: rgba(26,60,46,0.92); backdrop-filter: blur(10px);
+    color: white; padding: 14px 20px; border-radius: 14px;
+    border-left: 3px solid var(--amber);
+  }
+  .about-img-badge .rating { font-size: 1.6rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--amber); }
+  .about-img-badge .rating-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 32px; }
+  .feat-pill {
+    background: var(--cream); border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500;
+    color: var(--green);
+  }
+  .feat-pill .icon { font-size: 1.2rem; }
+
+  /* ── MENU ── */
+  #menu { background: var(--cream); }
+  .menu-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+  .tab-btn {
+    padding: 10px 22px; border-radius: 50px; border: 2px solid transparent;
+    background: var(--white); color: var(--text-muted); font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.22s; font-family: 'Inter', sans-serif;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--green); color: white; border-color: var(--green); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+  .menu-category { display: none; }
+  .menu-category.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+  .menu-card {
+    background: var(--white); border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .menu-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .menu-card-body { padding: 16px; }
+  .menu-card-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .menu-card-price { font-weight: 700; font-size: 1.1rem; color: var(--green); }
+  .add-btn {
+    background: var(--green); color: white; border: none; border-radius: 50px;
+    padding: 8px 18px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s, transform 0.15s; font-family: 'Inter', sans-serif;
+  }
+  .add-btn:hover { background: var(--green-mid); transform: scale(1.06); }
+  .add-btn.added { background: var(--amber); color: var(--green); }
+
+  /* ── WHY ── */
+  #why { background: var(--green); }
+  #why .section-title { color: white; }
+  #why .section-label { color: var(--amber); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; margin-top: 50px; }
+  .why-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 32px 24px; text-align: center;
+    backdrop-filter: blur(8px); transition: transform 0.25s, background 0.25s;
+  }
+  .why-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.13); }
+  .why-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .why-card h3 { color: var(--amber); font-size: 1.15rem; margin-bottom: 10px; }
+  .why-card p { color: rgba(255,255,255,0.72); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--cream-dark); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 50px; }
+  .review-card {
+    background: var(--white); border-radius: var(--radius); padding: 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06); position: relative;
+    transition: transform 0.25s;
+  }
+  .review-card:hover { transform: translateY(-4px); }
+  .review-card::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--amber); opacity: 0.2; position: absolute; top: 8px; left: 20px; line-height: 1; }
+  .review-text { font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; margin-bottom: 20px; position: relative; z-index: 1; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--amber); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem;
+  }
+  .review-name { font-weight: 600; font-size: 0.92rem; color: var(--green); }
+  .review-role { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 14px; margin-top: 50px;
+  }
+  .gallery-item { border-radius: 14px; overflow: hidden; cursor: pointer; }
+  .gallery-item img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.4s; }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item.tall img { height: 456px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-icon {
+    width: 46px; height: 46px; min-width: 46px; border-radius: 12px;
+    background: var(--green); color: var(--amber);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .contact-item h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-item p { color: var(--charcoal); font-size: 0.95rem; font-weight: 500; }
+  .map-wrap { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); height: 360px; }
+  .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+  .hours-item { font-size: 0.88rem; }
+  .hours-item .day { color: var(--text-muted); }
+  .hours-item .time { color: var(--green); font-weight: 600; }
+  .wa-contact-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: white; padding: 14px 28px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem; text-decoration: none; margin-top: 24px;
+    transition: all 0.25s; box-shadow: 0 6px 20px rgba(37,211,102,0.3);
+  }
+  .wa-contact-btn:hover { background: #20C05E; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer { background: #0F2419; color: rgba(255,255,255,0.7); padding: 60px 24px 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; max-width: 1200px; margin: 0 auto; }
+  .footer-brand .logo { font-family: 'Playfair Display', serif; color: var(--amber); font-size: 1.8rem; font-weight: 700; margin-bottom: 14px; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { color: white; font-size: 0.92rem; font-weight: 600; margin-bottom: 18px; letter-spacing: 0.5px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--amber); }
+  .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+  .social-icon {
+    width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .social-icon:hover { background: var(--amber); color: var(--green); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 48px; padding-top: 24px; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.4); max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1900; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-drawer {
+    position: fixed; right: -440px; top: 0; height: 100%; width: 100%; max-width: 420px;
+    background: var(--white); z-index: 2000; box-shadow: -8px 0 48px rgba(0,0,0,0.2);
+    transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+    display: flex; flex-direction: column;
+  }
+  .cart-drawer.open { right: 0; }
+  .cart-header {
+    padding: 24px; border-bottom: 1px solid var(--cream-dark);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-header h3 { font-size: 1.3rem; color: var(--green); }
+  .cart-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); padding: 4px; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .cart-empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .cart-empty .empty-icon { font-size: 3rem; margin-bottom: 14px; }
+  .cart-item {
+    display: flex; align-items: center; gap: 14px; background: var(--cream);
+    border-radius: 12px; padding: 12px;
+  }
+  .cart-item img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; color: var(--charcoal); margin-bottom: 4px; }
+  .cart-item-price { font-size: 0.85rem; color: var(--text-muted); }
+  .qty-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--green);
+    background: none; color: var(--green); font-size: 1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+    transition: all 0.18s;
+  }
+  .qty-btn:hover { background: var(--green); color: white; }
+  .qty-val { font-weight: 700; min-width: 20px; text-align: center; font-size: 0.9rem; }
+  .remove-btn { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 1.1rem; padding: 4px; transition: transform 0.15s; }
+  .remove-btn:hover { transform: scale(1.2); }
+  .cart-footer { padding: 20px; border-top: 1px solid var(--cream-dark); }
+  .cart-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 700; color: var(--green); margin-bottom: 16px; }
+  .checkout-btn {
+    width: 100%; padding: 16px; background: #25D366; color: white; border: none;
+    border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .checkout-btn:hover { background: #20C05E; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.tall img { height: 220px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    nav { padding: 14px 20px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-features { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+  .mobile-nav {
+    position: fixed; top: 0; left: -100%; width: 80%; max-width: 300px; height: 100%;
+    background: var(--green); z-index: 3000; padding: 80px 28px 40px;
+    transition: left 0.3s; display: flex; flex-direction: column; gap: 24px;
+  }
+  .mobile-nav.open { left: 0; }
+  .mobile-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 1.15rem; font-weight: 500; transition: color 0.2s; }
+  .mobile-nav a:hover { color: var(--amber); }
+  .mobile-nav-close { position: absolute; top: 22px; right: 22px; background: none; border: none; color: white; font-size: 1.6rem; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Doris Kitchen</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <div class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ 4.3 Stars · Port Harcourt's Favourite</div>
+    <h1 class="hero-title">Doris<br><span>Kitchen</span></h1>
+    <p class="hero-sub">Authentic Nigerian Meals, Freshly Prepared Every Day.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="https://wa.me/2348098254505" target="_blank" class="btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img fade-up">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=800&auto=format&fit=crop" alt="Nigerian Pepper Soup" loading="lazy">
+        <div class="about-img-badge">
+          <div class="rating">4.3 ★</div>
+          <div class="rating-label">Customer Rating</div>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Where Every Meal Tells a <span>Story</span></h2>
+        <p class="section-sub">Tucked away on Okomoko Street in D-Line, Port Harcourt, Doris Kitchen has been a beloved gathering spot for families, workers, and food lovers. Our kitchen runs on fresh market ingredients, handed-down recipes, and a deep pride in Nigerian culinary culture.</p>
+        <p class="section-sub" style="margin-top:12px;">From our famous goat meat pepper soup that draws regulars from across the city, to hearty plates of egusi and swallow, every dish is made with love and served with warmth.</p>
+        <div class="about-features">
+          <div class="feat-pill"><span class="icon">🌿</span> Fresh Ingredients</div>
+          <div class="feat-pill"><span class="icon">🍲</span> Authentic Recipes</div>
+          <div class="feat-pill"><span class="icon">⚡</span> Fast Service</div>
+          <div class="feat-pill"><span class="icon">🚀</span> Dine-in & Takeaway</div>
+          <div class="feat-pill"><span class="icon">🔥</span> Famous Pepper Soup</div>
+          <div class="feat-pill"><span class="icon">📦</span> Home Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="fade-up" style="margin-bottom:40px;">
+      <p class="section-label">What We Serve</p>
+      <h2 class="section-title">Our <span>Menu</span></h2>
+      <p class="section-sub">Freshly prepared daily. Tap any item to add it to your cart.</p>
+    </div>
+    <div class="menu-tabs fade-up">
+      <button class="tab-btn active" onclick="switchTab('soups', this)">🍲 Soup & Swallow</button>
+      <button class="tab-btn" onclick="switchTab('rice', this)">🍚 Rice</button>
+      <button class="tab-btn" onclick="switchTab('swallow', this)">🫓 Special Swallow</button>
+      <button class="tab-btn" onclick="switchTab('meat', this)">🍖 Meat & Fish</button>
+      <button class="tab-btn" onclick="switchTab('pepper', this)">🌶️ Pepper Soup</button>
+      <button class="tab-btn" onclick="switchTab('drinks', this)">🥤 Drinks</button>
+      <button class="tab-btn" onclick="switchTab('extras', this)">📦 Extras</button>
+    </div>
+
+    <!-- SOUPS -->
+    <div class="menu-category active" id="cat-soups">
+      <div class="menu-card fade-up" data-name="Egusi Soup" data-price="300" data-img="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&auto=format&fit=crop" alt="Egusi Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Egusi Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this, 'Egusi Soup', 300, 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&auto=format&fit=crop" alt="Okro Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Okro Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Okro Soup',300,'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1539755530862-00f623c00f52?w=400&auto=format&fit=crop" alt="Vegetable Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Vegetable Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Vegetable Soup',300,'https://images.unsplash.com/photo-1539755530862-00f623c00f52?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&auto=format&fit=crop" alt="Ogbono Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Ogbono Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Ogbono Soup',300,'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop" alt="Afam Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Afam Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Afam Soup',300,'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=400&auto=format&fit=crop" alt="Bitter Leaf Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Bitter Leaf Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Bitter Leaf Soup',300,'https://images.unsplash.com/photo-1555244162-803834f70033?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&auto=format&fit=crop&sat=-30" alt="Okazi Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Okazi Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Okazi Soup',300,'https://images.unsplash.com/photo-1574484284002-952d92456975?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop" alt="Stew" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Stew</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Stew',300,'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RICE -->
+    <div class="menu-category" id="cat-rice">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&auto=format&fit=crop" alt="Fried Rice" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Fried Rice</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Fried Rice',200,'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format&fit=crop" alt="White Rice" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">White Rice</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'White Rice',200,'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1512058554646-c4da40fba323?w=400&auto=format&fit=crop" alt="Jollof Rice" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Jollof Rice</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Jollof Rice',200,'https://images.unsplash.com/photo-1512058554646-c4da40fba323?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWALLOW -->
+    <div class="menu-category" id="cat-swallow">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&auto=format&fit=crop" alt="Poundo" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Poundo</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Poundo',300,'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&auto=format&fit=crop" alt="Wheat" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Wheat</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Wheat',200,'https://images.unsplash.com/photo-1547592180-85f173990554?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=400&auto=format&fit=crop" alt="Cerma" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cerma</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Cerma',200,'https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEAT & FISH -->
+    <div class="menu-category" id="cat-meat">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format&fit=crop" alt="Goat Meat" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Goat Meat</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦400</span>
+            <button class="add-btn" onclick="addToCart(this,'Goat Meat',400,'https://images.unsplash.com/photo-1544025162-d76694265947?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c2?w=400&auto=format&fit=crop" alt="Chicken" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Chicken</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦500</span>
+            <button class="add-btn" onclick="addToCart(this,'Chicken',500,'https://images.unsplash.com/photo-1598103442097-8b74394b95c2?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&auto=format&fit=crop" alt="Big Meat" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Big Meat</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Big Meat',300,'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400&auto=format&fit=crop" alt="Small Meat" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Small Meat</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Small Meat',100,'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&auto=format&fit=crop" alt="Ice Fish" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Ice Fish</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Ice Fish',200,'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&auto=format&fit=crop" alt="Crocker Fish" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Crocker Fish</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦400</span>
+            <button class="add-btn" onclick="addToCart(this,'Crocker Fish',400,'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?w=400&auto=format&fit=crop" alt="Cow Leg" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cow Leg</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦400</span>
+            <button class="add-btn" onclick="addToCart(this,'Cow Leg',400,'https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=400&auto=format&fit=crop" alt="Cow Tail" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cow Tail</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦400</span>
+            <button class="add-btn" onclick="addToCart(this,'Cow Tail',400,'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1578020190125-f4f7c18bc9cb?w=400&auto=format&fit=crop" alt="Cat Fish" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cat Fish</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦500</span>
+            <button class="add-btn" onclick="addToCart(this,'Cat Fish',500,'https://images.unsplash.com/photo-1578020190125-f4f7c18bc9cb?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PEPPER SOUP / CHOPS -->
+    <div class="menu-category" id="cat-pepper">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&auto=format&fit=crop" alt="Fish Pepper Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Fish Pepper Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦500</span>
+            <button class="add-btn" onclick="addToCart(this,'Fish Pepper Soup',500,'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format&fit=crop&hue-rotate=10" alt="Goat Meat Pepper Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Goat Meat Pepper Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦500</span>
+            <button class="add-btn" onclick="addToCart(this,'Goat Meat Pepper Soup',500,'https://images.unsplash.com/photo-1544025162-d76694265947?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop" alt="Assorted Pepper Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Assorted Pepper Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦400</span>
+            <button class="add-btn" onclick="addToCart(this,'Assorted Pepper Soup',400,'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?w=400&auto=format&fit=crop&hue-rotate=20" alt="Cow Leg Pepper Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cow Leg Pepper Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Cow Leg Pepper Soup',100,'https://images.unsplash.com/photo-1607330289024-1535c6b4e1c1?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=400&auto=format&fit=crop&hue-rotate=20" alt="Pepper Meat" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Pepper Meat</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Pepper Meat',100,'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format&fit=crop&sat=-20" alt="Snail Pepper Soup" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Snail Pepper Soup</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦500</span>
+            <button class="add-btn" onclick="addToCart(this,'Snail Pepper Soup',500,'https://images.unsplash.com/photo-1544025162-d76694265947?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop" alt="Agedi" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Agedi</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Agedi',200,'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&auto=format&fit=crop" alt="Salad" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Salad</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Salad',200,'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-category" id="cat-drinks">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&auto=format&fit=crop" alt="Wine" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Wine</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦800</span>
+            <button class="add-btn" onclick="addToCart(this,'Wine',800,'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&auto=format&fit=crop" alt="Juice" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Juice</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦300</span>
+            <button class="add-btn" onclick="addToCart(this,'Juice',300,'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&auto=format&fit=crop" alt="Energy Drink" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Energy Drink</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Energy Drink',200,'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&auto=format&fit=crop" alt="Water" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Big Eva Water</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦150</span>
+            <button class="add-btn" onclick="addToCart(this,'Big Eva Water',150,'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&auto=format&fit=crop" alt="Small Eva Water" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Small Eva Water</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Small Eva Water',100,'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&auto=format&fit=crop" alt="Malt" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Malt</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦120</span>
+            <button class="add-btn" onclick="addToCart(this,'Malt',120,'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=400&auto=format&fit=crop" alt="Fayrus" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Fayrus</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Fayrus',100,'https://images.unsplash.com/photo-1527960471264-932f39eb5846?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1625772452859-1c03d884dcd7?w=400&auto=format&fit=crop" alt="Lucozade" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Lucozade</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦200</span>
+            <button class="add-btn" onclick="addToCart(this,'Lucozade',200,'https://images.unsplash.com/photo-1625772452859-1c03d884dcd7?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&auto=format&fit=crop" alt="Plastic Mineral" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Plastic Mineral</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Plastic Mineral',100,'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&auto=format&fit=crop&sat=-60" alt="Table Water" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Table Water</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦50</span>
+            <button class="add-btn" onclick="addToCart(this,'Table Water',50,'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRAS -->
+    <div class="menu-category" id="cat-extras">
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1569702148566-4bdb4ecfa540?w=400&auto=format&fit=crop" alt="Take Away Plate" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Take Away Plate</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦100</span>
+            <button class="add-btn" onclick="addToCart(this,'Take Away Plate',100,'https://images.unsplash.com/photo-1569702148566-4bdb4ecfa540?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card fade-up">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&auto=format&fit=crop" alt="Take Away Soup Container" loading="lazy">
+        <div class="menu-card-body">
+          <div class="menu-card-name">Take Away Soup Container</div>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">₦50</span>
+            <button class="add-btn" onclick="addToCart(this,'Take Away Soup Container',50,'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=80')">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <p class="section-label" style="justify-content:center;display:block;">Why Doris Kitchen</p>
+      <h2 class="section-title" style="color:white;">The Reasons Our Customers <span>Keep Coming Back</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-icon">🌿</div>
+        <h3>Fresh Ingredients</h3>
+        <p>We source fresh vegetables, meats, and fish daily from local Port Harcourt markets. No frozen shortcuts.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🍲</div>
+        <h3>Authentic Recipes</h3>
+        <p>Every dish follows time-honoured Nigerian recipes passed down through generations. Real flavour, every time.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p>Order on WhatsApp and get your food delivered hot and on time, anywhere in D-Line and nearby areas.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-icon">💰</div>
+        <h3>Affordable Prices</h3>
+        <p>Premium taste doesn't have to cost a fortune. Our meals are priced for everyone — students, workers, and families.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:0;">
+      <p class="section-label" style="display:block;">What Customers Say</p>
+      <h2 class="section-title">Loved by Port <span>Harcourt</span></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <p class="review-text">The goat meat pepper soup here is unmatched! I've tried many places in PH and none come close. The spice level is perfect and the portions are generous. This is my lunch spot every week.</p>
+        <div class="review-author">
+          <div class="review-avatar">C</div>
+          <div>
+            <div class="review-name">Chioma Nwosu</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <p class="review-text">Doris Kitchen is hands down the best buka in D-Line. The egusi soup and poundo are heavenly. My whole office orders from here during lunch. The food is always fresh and hot.</p>
+        <div class="review-author">
+          <div class="review-avatar">E</div>
+          <div>
+            <div class="review-name">Emeka Obi</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <p class="review-text">Friendly staff and great food. The jollof rice reminds me of home cooking. I love that everything is prepared fresh daily. The takeaway packaging is also neat and doesn't spill. Highly recommended!</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Adaeze Eze</div>
+            <div class="stars">★★★★☆</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <p class="review-text">I ordered the catfish pepper soup and it was absolutely divine. Rich, aromatic broth with fresh fish. The WhatsApp ordering is so easy too — I just send a message and they confirm quickly.</p>
+        <div class="review-author">
+          <div class="review-avatar">T</div>
+          <div>
+            <div class="review-name">Tunde Adesanya</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:0;">
+      <p class="section-label" style="display:block;">Our Food</p>
+      <h2 class="section-title">A Feast for the <span>Eyes</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall fade-up">
+        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600&auto=format&fit=crop" alt="Egusi Soup" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1512058554646-c4da40fba323?w=600&auto=format&fit=crop" alt="Jollof Rice" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=600&auto=format&fit=crop" alt="Fried Rice" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&auto=format&fit=crop" alt="Pepper Soup" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&auto=format&fit=crop" alt="Drinks" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format&fit=crop" alt="Grilled Meat" loading="lazy">
+      </div>
+      <div class="gallery-item fade-up">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&auto=format&fit=crop" alt="Vegetable" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Visit <span>Doris Kitchen</span></h2>
+        <p class="section-sub">Come dine with us or call to place your order. We're always happy to see you.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>13b Okomoko Street, D-Line,<br>Port Harcourt, Rivers State, Nigeria</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+2348098254505" style="color:var(--charcoal);text-decoration:none;">+234 809 825 4505</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Opening Hours</h4>
+              <div class="hours-grid">
+                <div class="hours-item"><div class="day">Mon – Fri</div><div class="time">7:00 AM – 9:00 PM</div></div>
+                <div class="hours-item"><div class="day">Saturday</div><div class="time">7:00 AM – 10:00 PM</div></div>
+                <div class="hours-item"><div class="day">Sunday</div><div class="time">9:00 AM – 8:00 PM</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/2348098254505" target="_blank" class="wa-contact-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div>
+        <div class="map-wrap fade-up">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.543!2d7.013!3d4.791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwNDcnMzIuMCJOIDfCsDAwJzQ2LjgiRQ!5e0!3m2!1sen!2sng!4v1620000000000!5m2!1sen!2sng"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Doris Kitchen</div>
+      <p>Authentic Nigerian Meals, Freshly Prepared Every Day. Serving the heart of D-Line, Port Harcourt with pride since day one.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/2348098254505" class="social-icon" target="_blank" title="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="tel:+2348098254505" class="social-icon" title="Phone">📞</a>
+        <a href="#" class="social-icon" title="Instagram">📸</a>
+        <a href="#" class="social-icon" title="Facebook">📘</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul>
+        <li><a href="#">13b Okomoko Street, D-Line</a></li>
+        <li><a href="#">Port Harcourt, Rivers State</a></li>
+        <li><a href="tel:+2348098254505">+234 809 825 4505</a></li>
+        <li><a href="https://wa.me/2348098254505">WhatsApp Order</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Doris Kitchen, Port Harcourt. All rights reserved. · Dine-in · Takeaway · Delivery</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🍽️</div>
+      <p>Your cart is empty.<br>Browse the menu and add items!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₦0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Checkout via WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+  // ── CART STATE ──
+  let cart = [];
+
+  function addToCart(btn, name, price, img) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, price, img, qty: 1 });
+    }
+    btn.textContent = '✓ Added';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = '+ Add'; btn.classList.remove('added'); }, 1200);
+    updateCartUI();
+    // Bounce the cart button
+    const cb = document.querySelector('.cart-btn');
+    cb.style.transform = 'scale(1.2)';
+    setTimeout(() => cb.style.transform = '', 200);
+  }
+
+  function updateCartUI() {
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('cartTotal').textContent = '₦' + total.toLocaleString();
+
+    const el = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      el.innerHTML = '<div class="cart-empty"><div class="empty-icon">🍽️</div><p>Your cart is empty.<br>Browse the menu and add items!</p></div>';
+      return;
+    }
+    el.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₦${(item.price * item.qty).toLocaleString()}</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem(${idx})">🗑️</button>
+      </div>
+    `).join('');
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    updateCartUI();
+  }
+
+  function removeItem(idx) {
+    cart.splice(idx, 1);
+    updateCartUI();
+  }
+
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function checkout() {
+    if (cart.length === 0) { alert('Your cart is empty! Please add items first.'); return; }
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const lines = cart.map(i => `• ${i.name} x${i.qty} = ₦${(i.price * i.qty).toLocaleString()}`).join('\n');
+    const msg = `Hello Doris Kitchen,\n\nI would like to place an order:\n\n${lines}\n\nTotal: ₦${total.toLocaleString()}\n\nMy Name:\nMy Address:\nMy Phone Number:\n\nPlease confirm my order.`;
+    window.open('https://wa.me/2348098254505?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // ── TABS ──
+  function switchTab(id, btn) {
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('cat-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── MOBILE NAV ──
+  function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── LAZY LOAD IMAGES ──
+  if ('loading' in HTMLImageElement.prototype) {
+    // Native lazy loading supported
+  } else {
+    const imgs = document.querySelectorAll('img[loading="lazy"]');
+    const imgObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.src = e.target.dataset.src || e.target.src; } });
+    });
+    imgs.forEach(img => imgObserver.observe(img));
+  }
+</script>
+</body>
+</html>
